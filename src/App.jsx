@@ -168,8 +168,8 @@ const Icon = {
   Syringe: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>,
   TestTube: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5h0c-1.4 0-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></svg>,
   CloudFog: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg>,
-  WhatsApp: () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+  WhatsApp: ({ size = 24 }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.446 4.432-9.877 9.881-9.877 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.979c-.002 5.447-4.434 9.879-9.884 9.879m8.377-18.262A11.845 11.845 0 0012.046 0C5.412 0 .011 5.4.008 12.036c0 2.12.553 4.189 1.605 6.007L0 24l6.12-1.605a11.815 11.815 0 005.92 1.576h.005c6.632 0 12.033-5.4 12.036-12.038A11.84 11.84 0 0020.43 3.523z"/>
     </svg>
   ),
@@ -439,6 +439,8 @@ export default function App() {
     .nurse-head-anim  { transform-origin: 145px 55px; animation: headScan 8s ease-in-out infinite; }
     .nurse-writing-hand { animation: writeMotion 0.5s ease-in-out infinite; }
     .nurse-pulse-hand   { animation: pulseArm 2s ease-in-out infinite; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { width: 100% !important; max-width: 100% !important; overflow-x: hidden; }
     .card-hover { transition: all 0.3s ease; }
     .card-hover:hover { transform: translateY(-5px); }
     ::-webkit-scrollbar { width: 5px; }
@@ -449,12 +451,12 @@ export default function App() {
   `;
 
   return (
-    <div style={{ background: bg, color: text1, fontFamily: "'Inter',sans-serif", minHeight: "100vh", transition: "background .3s,color .3s" }}>
+    <div style={{ background: bg, color: text1, fontFamily: "'Inter',sans-serif", minHeight: "100vh", width: "100%", maxWidth: "100%", overflowX: "hidden", transition: "background .3s,color .3s" }}>
       <style>{heartbeatStyle}</style>
 
       {/* ── NAVBAR ── */}
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, background: navBg, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", boxShadow: scrolled ? "0 1px 4px rgba(0,0,0,.1)" : "none", borderBottom: `1px solid ${border1}`, transition: "all .3s" }}>
-        <div style={{ maxWidth: 1152, margin: "0 auto", padding: "0 16px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ width:"85%", margin:"0 auto", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ fontSize: "1.25rem", fontWeight: 800, letterSpacing: "-0.025em", background: "linear-gradient(90deg,#3b82f6,#a855f7,#ec4899,#f97316,#3b82f6)", backgroundSize: "300% 100%", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", animation: "logoGradient 4s linear infinite" }}>DEBORAH.
             <style>{`@keyframes logoGradient { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }`}</style>
           </span>
@@ -504,19 +506,10 @@ export default function App() {
       </nav>
 
       {/* ── HERO ── */}
-      <section id="about" style={{ minHeight:"100vh", paddingTop:80, paddingBottom:80, position:"relative", overflow:"hidden", display:"flex", alignItems:"center", background: D ? "linear-gradient(135deg,#060d1f 0%,#0f172a 50%,#1a1040 100%)" : "linear-gradient(135deg,#e8f4ff 0%,#f0f9ff 50%,#fdf4ff 100%)" }}>
+      <section id="about" style={{ minHeight:"100vh", width:"100%", paddingTop:80, paddingBottom:80, position:"relative", overflow:"hidden", display:"flex", alignItems:"center", background: D ? "linear-gradient(135deg,#060d1f 0%,#0f172a 50%,#1a1040 100%)" : "linear-gradient(135deg,#e8f4ff 0%,#f0f9ff 50%,#fdf4ff 100%)" }}>
 
-        {/* ── ANIMATED DOT GRID BACKGROUND ── */}
-        <div style={{ position:"absolute", inset:0, zIndex:0, opacity: D ? 0.18 : 0.12 }}>
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="dotGrid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-                <circle cx="1.5" cy="1.5" r="1.5" fill={D ? "#60a5fa" : "#3b82f6"}/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#dotGrid)"/>
-          </svg>
-        </div>
+
+
 
         {/* ── FLOATING MEDICAL PARTICLES ── */}
         <style>{`
@@ -524,40 +517,86 @@ export default function App() {
           @keyframes floatP2 { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.5} 50%{transform:translateY(-16px) rotate(-6deg);opacity:.85} }
           @keyframes floatP3 { 0%,100%{transform:translateY(0) scale(1);opacity:.6} 50%{transform:translateY(-18px) scale(1.1);opacity:1} }
           @keyframes floatP4 { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.4} 50%{transform:translateY(-12px) rotate(12deg);opacity:.8} }
+          @keyframes floatP5 { 0%,100%{transform:translateY(0) rotate(-5deg);opacity:.55} 50%{transform:translateY(-20px) rotate(5deg);opacity:.9} }
+          @keyframes floatP6 { 0%,100%{transform:translateY(0) scale(0.95);opacity:.45} 50%{transform:translateY(-14px) scale(1.05);opacity:.75} }
           @keyframes shimmerBtn { 0%{background-position:200% center} 100%{background-position:-200% center} }
           @keyframes fadeSlideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
           @keyframes scrollBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
           .hero-stat:hover { transform:translateY(-2px); transition:transform .2s; }
         `}</style>
 
-        {/* Medical cross particle */}
-        <div style={{ position:"absolute", top:"18%", left:"6%", zIndex:1, animation:"floatP1 5s ease-in-out infinite", color: D?"rgba(244,114,182,0.55)":"rgba(219,39,119,0.3)", fontSize:28, fontWeight:900 }}>✚</div>
-        {/* Heartbeat line */}
-        <div style={{ position:"absolute", top:"28%", left:"3%", zIndex:1, animation:"floatP2 6.5s ease-in-out infinite" }}>
-          <svg width="70" height="28" viewBox="0 0 70 28"><polyline points="0,14 12,14 18,4 24,24 30,14 42,14 48,8 54,20 60,14 70,14" stroke={D?"rgba(96,165,250,0.5)":"rgba(59,130,246,0.4)"} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        {/* ══ SCATTERED ACROSS FULL BACKGROUND ══ */}
+        {/* 💉 Syringe — top center-left */}
+        <div style={{ position:"absolute", top:"7%", left:"22%", zIndex:1, animation:"floatP1 5.2s ease-in-out infinite", fontSize:22 }}>💉</div>
+        {/* 🩹 Bandage — mid right */}
+        <div style={{ position:"absolute", top:"44%", right:"18%", zIndex:1, animation:"floatP3 6.8s ease-in-out 0.4s infinite", fontSize:20 }}>🩹</div>
+        {/* 💊 Pill — bottom center */}
+        <div style={{ position:"absolute", bottom:"14%", left:"42%", zIndex:1, animation:"floatP2 7s ease-in-out infinite", fontSize:22 }}>💊</div>
+        {/* 🔬 Microscope — top far right */}
+        <div style={{ position:"absolute", top:"11%", right:"3%", zIndex:1, animation:"floatP4 5.8s ease-in-out 1s infinite", fontSize:20 }}>🔬</div>
+        {/* 🩻 X-Ray — mid center */}
+        <div style={{ position:"absolute", top:"52%", left:"38%", zIndex:1, animation:"floatP5 6.2s ease-in-out 0.7s infinite", fontSize:21 }}>🩻</div>
+        {/* 🩺 Stethoscope — bottom far left */}
+        <div style={{ position:"absolute", bottom:"8%", left:"4%", zIndex:1, animation:"floatP2 6s ease-in-out 1.5s infinite", fontSize:24 }}>🩺</div>
+
+        {/* ECG line — top left */}
+        <div style={{ position:"absolute", top:"18%", left:"3%", zIndex:1, animation:"floatP2 6.5s ease-in-out infinite" }}>
+          <svg width="70" height="28" viewBox="0 0 70 28"><polyline points="0,14 12,14 18,4 24,24 30,14 42,14 48,8 54,20 60,14 70,14" stroke={D?"rgba(96,165,250,0.55)":"rgba(59,130,246,0.45)"} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </div>
-        {/* Pill */}
-        <div style={{ position:"absolute", top:"65%", left:"4%", zIndex:1, animation:"floatP3 7s ease-in-out infinite", fontSize:22 }}>💊</div>
-        {/* Star sparkle top right */}
-        <div style={{ position:"absolute", top:"14%", right:"8%", zIndex:1, animation:"floatP1 4.5s ease-in-out 1s infinite", color: D?"rgba(167,139,250,0.6)":"rgba(139,92,246,0.4)", fontSize:20 }}>✦</div>
-        {/* Small cross right */}
-        <div style={{ position:"absolute", top:"55%", right:"5%", zIndex:1, animation:"floatP4 5.5s ease-in-out 0.5s infinite", color: D?"rgba(244,114,182,0.45)":"rgba(219,39,119,0.25)", fontSize:16, fontWeight:900 }}>✚</div>
-        {/* Stethoscope emoji */}
-        <div style={{ position:"absolute", bottom:"22%", right:"7%", zIndex:1, animation:"floatP2 6s ease-in-out 1.5s infinite", fontSize:24 }}>🩺</div>
-        {/* ECG dot */}
-        <div style={{ position:"absolute", bottom:"35%", left:"7%", zIndex:1, animation:"floatP3 4.8s ease-in-out 0.8s infinite" }}>
-          <svg width="40" height="40"><circle cx="20" cy="20" r="6" fill="none" stroke={D?"rgba(52,211,153,0.5)":"rgba(16,185,129,0.4)"} strokeWidth="2"/><circle cx="20" cy="20" r="2" fill={D?"rgba(52,211,153,0.7)":"rgba(16,185,129,0.6)"}/></svg>
+        {/* ECG line — mid bottom center-right */}
+        <div style={{ position:"absolute", bottom:"28%", left:"55%", zIndex:1, animation:"floatP3 5.5s ease-in-out 0.8s infinite" }}>
+          <svg width="60" height="24" viewBox="0 0 60 24"><polyline points="0,12 10,12 15,3 20,21 26,12 36,12 41,6 46,18 52,12 60,12" stroke={D?"rgba(244,114,182,0.55)":"rgba(219,39,119,0.4)"} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </div>
+        {/* ❤️ Heart — far right middle */}
+        <div style={{ position:"absolute", top:"33%", right:"2%", zIndex:1, animation:"floatP1 4.8s ease-in-out 0.3s infinite", fontSize:22 }}>❤️</div>
+        {/* 💓 Beating heart — center top */}
+        <div style={{ position:"absolute", top:"9%", left:"55%", zIndex:1, animation:"floatP3 5s ease-in-out 1.2s infinite", fontSize:18 }}>💓</div>
+        {/* 🫀 Anatomical heart — bottom right */}
+        <div style={{ position:"absolute", bottom:"20%", right:"22%", zIndex:1, animation:"floatP4 6.4s ease-in-out 0.5s infinite", fontSize:20 }}>🫀</div>
+        {/* 🫁 Lungs — left middle-bottom */}
+        <div style={{ position:"absolute", bottom:"38%", left:"2%", zIndex:1, animation:"floatP5 7.2s ease-in-out 1.8s infinite", fontSize:20 }}>🫁</div>
+        {/* Pulse ring — center right */}
+        <div style={{ position:"absolute", top:"65%", right:"12%", zIndex:1, animation:"floatP3 4.8s ease-in-out 0.8s infinite" }}>
+          <svg width="36" height="36"><circle cx="18" cy="18" r="7" fill="none" stroke={D?"rgba(52,211,153,0.55)":"rgba(16,185,129,0.45)"} strokeWidth="2"/><circle cx="18" cy="18" r="2.5" fill={D?"rgba(52,211,153,0.7)":"rgba(16,185,129,0.6)"}/></svg>
+        </div>
+
+        {/* ✚ Large cross — top left */}
+        <div style={{ position:"absolute", top:"6%", left:"8%", zIndex:1, animation:"floatP1 5s ease-in-out infinite", color:D?"rgba(244,114,182,0.6)":"rgba(219,39,119,0.35)", fontSize:30, fontWeight:900 }}>✚</div>
+        {/* ✚ cross — center */}
+        <div style={{ position:"absolute", top:"48%", left:"50%", zIndex:1, animation:"floatP4 5.5s ease-in-out 0.5s infinite", color:D?"rgba(244,114,182,0.4)":"rgba(219,39,119,0.25)", fontSize:18, fontWeight:900 }}>✚</div>
+        {/* ✚ tiny cross — bottom left center */}
+        <div style={{ position:"absolute", bottom:"22%", left:"30%", zIndex:1, animation:"floatP2 4.5s ease-in-out 1.3s infinite", color:D?"rgba(248,113,113,0.4)":"rgba(220,38,38,0.25)", fontSize:14, fontWeight:900 }}>✚</div>
+        {/* 🏥 Hospital — top right center */}
+        <div style={{ position:"absolute", top:"5%", left:"72%", zIndex:1, animation:"floatP5 6s ease-in-out 0.6s infinite", fontSize:22 }}>🏥</div>
+        {/* ⚕️ Caduceus — right side mid */}
+        <div style={{ position:"absolute", top:"75%", right:"5%", zIndex:1, animation:"floatP1 5.6s ease-in-out 1.1s infinite", fontSize:20 }}>⚕️</div>
+        {/* ✦ Sparkle — far top center */}
+        <div style={{ position:"absolute", top:"3%", left:"45%", zIndex:1, animation:"floatP3 4.2s ease-in-out 0.9s infinite", color:D?"rgba(167,139,250,0.6)":"rgba(139,92,246,0.4)", fontSize:18 }}>✦</div>
+        {/* ✦ small sparkle — bottom right corner */}
+        <div style={{ position:"absolute", bottom:"10%", right:"32%", zIndex:1, animation:"floatP6 5.3s ease-in-out 1.6s infinite", color:D?"rgba(96,165,250,0.5)":"rgba(59,130,246,0.35)", fontSize:14 }}>✦</div>
+
+        {/* 📋 Clipboard — left side upper */}
+        <div style={{ position:"absolute", top:"30%", left:"6%", zIndex:1, animation:"floatP2 6.6s ease-in-out 0.2s infinite", fontSize:20 }}>📋</div>
+        {/* 🧪 Test tube — bottom center-left */}
+        <div style={{ position:"absolute", bottom:"32%", left:"22%", zIndex:1, animation:"floatP5 5.9s ease-in-out 1.4s infinite", fontSize:18 }}>🧪</div>
+        {/* 🧬 DNA — top right far */}
+        <div style={{ position:"absolute", top:"16%", right:"8%", zIndex:1, animation:"floatP1 7.1s ease-in-out 0.3s infinite", fontSize:20 }}>🧬</div>
+        {/* ⚗️ Flask — bottom right far */}
+        <div style={{ position:"absolute", bottom:"6%", right:"14%", zIndex:1, animation:"floatP4 5.7s ease-in-out 1.7s infinite", fontSize:18 }}>⚗️</div>
+        {/* 🌡️ Thermometer — top center-right */}
+        <div style={{ position:"absolute", top:"22%", left:"62%", zIndex:1, animation:"floatP3 6.3s ease-in-out 0.9s infinite", fontSize:18 }}>🌡️</div>
+        {/* 🩸 Blood drop — left mid-top */}
+        <div style={{ position:"absolute", top:"58%", left:"14%", zIndex:1, animation:"floatP6 5.4s ease-in-out 1s infinite", fontSize:18 }}>🩸</div>
 
         {/* ── LARGE BACKGROUND GLOW ORBS ── */}
         <div style={{ position:"absolute", top:"-10%", right:"-5%", width:500, height:500, borderRadius:"50%", background: D?"radial-gradient(circle,rgba(139,92,246,0.12) 0%,transparent 65%)":"radial-gradient(circle,rgba(168,85,247,0.08) 0%,transparent 65%)", zIndex:0 }}/>
         <div style={{ position:"absolute", bottom:"-15%", left:"-8%", width:450, height:450, borderRadius:"50%", background: D?"radial-gradient(circle,rgba(59,130,246,0.1) 0%,transparent 65%)":"radial-gradient(circle,rgba(59,130,246,0.07) 0%,transparent 65%)", zIndex:0 }}/>
         <div style={{ position:"absolute", top:"40%", left:"40%", width:300, height:300, borderRadius:"50%", background: D?"radial-gradient(circle,rgba(244,114,182,0.07) 0%,transparent 65%)":"radial-gradient(circle,rgba(244,114,182,0.05) 0%,transparent 65%)", zIndex:0 }}/>
 
-        <div style={{ maxWidth:1152, margin:"0 auto", padding:"0 16px", display:"flex", flexWrap:"wrap", alignItems:"center", gap:48, position:"relative", zIndex:2, width:"100%" }}>
+        <div style={{ width:"85%", margin:"0 auto", display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"space-between", gap:40, position:"relative", zIndex:2, padding:"20px 0" }}>
 
           {/* ── LEFT CONTENT ── */}
-          <div style={{ flex:1, minWidth:300, textAlign:"left", animation:"fadeSlideUp 0.7s ease both" }}>
+          <div style={{ flex:"1 1 480px", maxWidth:580, textAlign:"left", paddingLeft:20, animation:"fadeSlideUp 0.7s ease both" }}>
 
             {/* Top badge */}
             <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"6px 14px", background: D?"rgba(30,58,138,0.4)":"rgba(219,234,254,0.9)", backdropFilter:"blur(8px)", border:`1px solid ${D?"rgba(96,165,250,0.3)":"rgba(59,130,246,0.25)"}`, color: D?"#93c5fd":"#1d4ed8", borderRadius:9999, fontSize:"0.72rem", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", marginBottom:20 }}>
@@ -578,16 +617,44 @@ export default function App() {
 
             {/* Bio */}
             <p style={{ fontSize:"1rem", color: D?"#94a3b8":"#475569", lineHeight:1.8, marginBottom:28, maxWidth:520, animation:"fadeSlideUp 0.7s ease 0.3s both" }}>
-              Dedicated healthcare professional with expertise in <strong style={{ color: D?"#f472b6":"#db2777" }}>ICU Cardiothoracic</strong> &amp; <strong style={{ color: D?"#60a5fa":"#2563eb" }}>Cardiology Nursing</strong> — specialized in critical care, patient assessment, and post-operative management.
+              A highly skilled <strong style={{ color: D?"#f472b6":"#db2777" }}>Cardiothoracic ICU Nursing Officer</strong> at the National Hospital of Sri Lanka, with a proven record in <strong style={{ color: D?"#60a5fa":"#2563eb" }}>critical care, cardiac monitoring</strong>, and post-operative patient management — committed to delivering excellence at every stage of care.
             </p>
 
+            {/* ── LOCATION & LANGUAGES ROW ── */}
+            <div style={{ display:"flex", gap:12, marginBottom:16, marginTop:20, flexWrap:"wrap", animation:"fadeSlideUp 0.7s ease 0.35s both" }}>
+              {/* Location */}
+              <div style={{ display:"flex", alignItems:"center", gap:10, background:D?"rgba(6,13,31,0.55)":"rgba(255,255,255,0.5)", backdropFilter:"blur(16px)", border:"1px solid rgba(96,165,250,0.2)", borderRadius:12, padding:"10px 16px", flex:1, transition:"all .25s" }}
+                onMouseEnter={e=>{ e.currentTarget.style.borderColor="#60a5fa"; e.currentTarget.style.boxShadow="0 4px 16px rgba(59,130,246,0.2)"; }}
+                onMouseLeave={e=>{ e.currentTarget.style.borderColor="rgba(96,165,250,0.2)"; e.currentTarget.style.boxShadow="none"; }}>
+                <div style={{ width:28, height:28, borderRadius:8, background:"rgba(59,130,246,0.15)", border:"1px solid rgba(96,165,250,0.25)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                  <span style={{ color:"#60a5fa" }}><Icon.MapPin size={14}/></span>
+                </div>
+                <div>
+                  <p style={{ fontSize:"0.58rem", fontWeight:700, color:D?"rgba(148,163,184,0.6)":"#94a3b8", textTransform:"uppercase", letterSpacing:"0.1em", margin:0 }}>Location</p>
+                  <p style={{ fontSize:"0.8rem", fontWeight:700, color:D?"#e2e8f0":"#0f172a", margin:0 }}>Colombo, Sri Lanka</p>
+                </div>
+              </div>
+              {/* Languages */}
+              <div style={{ display:"flex", alignItems:"center", gap:10, background:D?"rgba(6,13,31,0.55)":"rgba(255,255,255,0.5)", backdropFilter:"blur(16px)", border:"1px solid rgba(167,139,250,0.2)", borderRadius:12, padding:"10px 16px", flex:1, transition:"all .25s" }}
+                onMouseEnter={e=>{ e.currentTarget.style.borderColor="#a78bfa"; e.currentTarget.style.boxShadow="0 4px 16px rgba(167,139,250,0.2)"; }}
+                onMouseLeave={e=>{ e.currentTarget.style.borderColor="rgba(167,139,250,0.2)"; e.currentTarget.style.boxShadow="none"; }}>
+                <div style={{ width:28, height:28, borderRadius:8, background:"rgba(167,139,250,0.12)", border:"1px solid rgba(167,139,250,0.25)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                  <span style={{ color:"#a78bfa" }}><Icon.Languages size={14}/></span>
+                </div>
+                <div>
+                  <p style={{ fontSize:"0.58rem", fontWeight:700, color:D?"rgba(148,163,184,0.6)":"#94a3b8", textTransform:"uppercase", letterSpacing:"0.1em", margin:0 }}>Languages</p>
+                  <p style={{ fontSize:"0.8rem", fontWeight:700, color:D?"#e2e8f0":"#0f172a", margin:0 }}>English · Tamil · Sinhala</p>
+                </div>
+              </div>
+            </div>
+
             {/* ── STATS ROW ── */}
-            <div style={{ display:"flex", flexWrap:"wrap", gap:20, marginBottom:32, animation:"fadeSlideUp 0.7s ease 0.4s both" }}>
+            <div style={{ display:"flex", flexWrap:"wrap", gap:20, marginBottom:52, animation:"fadeSlideUp 0.7s ease 0.4s both" }}>
               {[
                 { value:"5+",  label:"Years Exp.",     color: D?"#60a5fa":"#2563eb" },
                 { value:"ICU", label:"Specialist",     color: D?"#f472b6":"#db2777" },
-                { value:"3",   label:"Languages",      color: D?"#4ade80":"#16a34a" },
-                { value:"NHSL",label:"Nat'l Hospital",  color: D?"#a78bfa":"#7c3aed" },
+                { value:"12",  label:"Machine Ops.",   color: D?"#4ade80":"#16a34a" },
+                { value:"9",   label:"Competencies",   color: D?"#a78bfa":"#7c3aed" },
               ].map(({ value, label, color }) => (
                 <div key={label} className="hero-stat" style={{ display:"flex", flexDirection:"column", alignItems:"center", padding:"10px 16px", background: D?"rgba(255,255,255,0.04)":"rgba(255,255,255,0.7)", backdropFilter:"blur(8px)", border:`1px solid ${D?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.07)"}`, borderRadius:14, minWidth:64 }}>
                   <span style={{ fontSize:"1.25rem", fontWeight:900, color, lineHeight:1 }}>{value}</span>
@@ -596,27 +663,38 @@ export default function App() {
               ))}
             </div>
 
-            {/* ── PREMIUM BUTTONS ── */}
-            <div style={{ display:"flex", flexWrap:"wrap", gap:14, animation:"fadeSlideUp 0.7s ease 0.5s both" }}>
-              {/* Shimmer gradient CTA */}
+            {/* ── BOTTOM ACTION ROW ── */}
+            <div style={{ display:"flex", alignItems:"center", gap:12, marginTop:72, flexWrap:"wrap", animation:"fadeSlideUp 0.7s ease 0.5s both" }}>
+
+              {/* Get in Touch – shimmer gradient */}
               <a href="#contact" onClick={e => { e.preventDefault(); go("contact"); }}
-                style={{ position:"relative", display:"flex", alignItems:"center", gap:8, background:"linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#2563eb)", backgroundSize:"250% 100%", animation:"shimmerBtn 3s linear infinite", color:"#fff", padding:"13px 28px", borderRadius:9999, fontWeight:700, fontSize:"0.95rem", textDecoration:"none", boxShadow:"0 4px 20px rgba(99,102,241,0.4)", overflow:"hidden", transition:"transform .2s, box-shadow .2s" }}
+                style={{ display:"flex", alignItems:"center", gap:8, background:"linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#2563eb)", backgroundSize:"250% 100%", animation:"shimmerBtn 3s linear infinite", color:"#fff", padding:"13px 26px", borderRadius:9999, fontWeight:700, fontSize:"0.95rem", textDecoration:"none", boxShadow:"0 4px 20px rgba(99,102,241,0.4)", transition:"transform .2s, box-shadow .2s" }}
                 onMouseEnter={e => { e.currentTarget.style.transform="scale(1.04)"; e.currentTarget.style.boxShadow="0 8px 28px rgba(99,102,241,0.55)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform="scale(1)"; e.currentTarget.style.boxShadow="0 4px 20px rgba(99,102,241,0.4)"; }}>
-                <Icon.Mail size={18}/> Get in Touch
+                <Icon.Mail size={17}/> Get in Touch
               </a>
-              {/* Glass LinkedIn */}
+
+              {/* LinkedIn – glass pill */}
               <a href="https://www.linkedin.com/in/deborah-peter-19496a32b/" target="_blank" rel="noreferrer"
-                style={{ display:"flex", alignItems:"center", gap:8, background: D?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.8)", backdropFilter:"blur(10px)", border:`1.5px solid ${D?"rgba(255,255,255,0.14)":"rgba(37,99,235,0.25)"}`, color: text1, padding:"13px 28px", borderRadius:9999, fontWeight:700, fontSize:"0.95rem", textDecoration:"none", transition:"all .2s", boxShadow: D?"0 2px 12px rgba(0,0,0,0.3)":"0 2px 12px rgba(37,99,235,0.1)" }}
-                onMouseEnter={e => { e.currentTarget.style.background = D?"rgba(255,255,255,0.12)":"rgba(255,255,255,1)"; e.currentTarget.style.transform="scale(1.04)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = D?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.8)"; e.currentTarget.style.transform="scale(1)"; }}>
-                <span style={{ color: D?"#60a5fa":"#2563eb" }}><Icon.LinkedIn size={18}/></span> LinkedIn
+                style={{ display:"flex", alignItems:"center", gap:8, background: D?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.8)", backdropFilter:"blur(10px)", border:`1.5px solid ${D?"rgba(255,255,255,0.14)":"rgba(37,99,235,0.25)"}`, color:text1, padding:"13px 22px", borderRadius:9999, fontWeight:700, fontSize:"0.95rem", textDecoration:"none", transition:"all .2s" }}
+                onMouseEnter={e => { e.currentTarget.style.background=D?"rgba(255,255,255,0.12)":"rgba(255,255,255,1)"; e.currentTarget.style.transform="scale(1.04)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background=D?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.8)"; e.currentTarget.style.transform="scale(1)"; }}>
+                <span style={{ color: D?"#60a5fa":"#2563eb" }}><Icon.LinkedIn size={17}/></span> LinkedIn
               </a>
+
+              {/* WhatsApp – green glass pill */}
+              <a href="https://wa.me/94711106478" target="_blank" rel="noreferrer"
+                style={{ display:"flex", alignItems:"center", gap:8, background: D?"rgba(37,211,102,0.08)":"rgba(37,211,102,0.1)", backdropFilter:"blur(10px)", border:"1.5px solid rgba(37,211,102,0.3)", color:D?"#fff":"#0f172a", padding:"13px 26px", borderRadius:9999, fontWeight:700, fontSize:"0.95rem", textDecoration:"none", transition:"all .2s" }}
+                onMouseEnter={e => { e.currentTarget.style.background="rgba(37,211,102,0.22)"; e.currentTarget.style.transform="scale(1.04)"; e.currentTarget.style.borderColor="rgba(37,211,102,0.6)"; e.currentTarget.style.boxShadow="0 4px 20px rgba(37,211,102,0.3)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background=D?"rgba(37,211,102,0.08)":"rgba(37,211,102,0.1)"; e.currentTarget.style.transform="scale(1)"; e.currentTarget.style.borderColor="rgba(37,211,102,0.3)"; e.currentTarget.style.boxShadow="none"; }}>
+                <span style={{ color:"#25D366" }}><Icon.WhatsApp size={17}/></span> WhatsApp
+              </a>
+
             </div>
           </div>
 
           {/* ── RIGHT: NURSE + HALO + MINI CARDS ── */}
-          <div style={{ position:"relative", flexShrink:0, display:"flex", alignItems:"center", justifyContent:"center", animation:"fadeSlideUp 0.7s ease 0.3s both" }} className="hero-nurse-wrap">
+          <div style={{ flex:"1 1 420px", maxWidth:520, position:"relative", display:"flex", alignItems:"center", justifyContent:"center", animation:"fadeSlideUp 0.7s ease 0.3s both" }} className="hero-nurse-wrap">
             <style>{`
               @keyframes nurseFloat {
                 0%,100% { transform: translateY(0px) rotate(-1deg); }
@@ -1010,78 +1088,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── QUICK INFO CARDS ── */}
-      <div style={{ maxWidth: 1152, margin: "-40px auto 0", padding: "0 16px", position: "relative", zIndex: 10 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 24 }}>
-
-          {/* Location */}
-          <Reveal>
-            <div style={{
-              background: D ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.55)",
-              backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-              border: `1px solid ${D ? "rgba(96,165,250,0.2)" : "rgba(59,130,246,0.18)"}`,
-              padding: 24, borderRadius: 20,
-              boxShadow: D ? "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07)" : "0 8px 32px rgba(59,130,246,0.1), inset 0 1px 0 rgba(255,255,255,0.95)",
-              display: "flex", alignItems: "center", gap: 20,
-              transition: "all .3s",
-            }} className="card-hover">
-              <div style={{ width:48, height:48, borderRadius:14, background: D?"rgba(59,130,246,0.15)":"rgba(59,130,246,0.1)", border:`1px solid ${D?"rgba(96,165,250,0.25)":"rgba(59,130,246,0.2)"}`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                <span style={{ color: D ? "#60a5fa" : "#3b82f6" }}><Icon.MapPin /></span>
-              </div>
-              <div>
-                <h3 style={{ fontWeight: 700, fontSize: "1rem", color: text1 }}>Location</h3>
-                <p style={{ color: text2, fontSize: "0.875rem", margin:0 }}>Colombo, Sri Lanka</p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* WhatsApp */}
-          <Reveal delay={0.1}>
-            <a href="https://wa.me/94711106478" target="_blank" rel="noreferrer" style={{
-              background: D ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.55)",
-              backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-              border: `1px solid ${D ? "rgba(37,211,102,0.2)" : "rgba(37,211,102,0.18)"}`,
-              padding: 24, borderRadius: 20,
-              boxShadow: D ? "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07)" : "0 8px 32px rgba(37,211,102,0.1), inset 0 1px 0 rgba(255,255,255,0.95)",
-              display: "flex", alignItems: "center", gap: 20,
-              textDecoration: "none", cursor: "pointer", transition: "all .3s",
-            }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = D?"rgba(37,211,102,0.45)":"rgba(37,211,102,0.4)"; e.currentTarget.style.transform="translateY(-3px)"; e.currentTarget.style.boxShadow = D?"0 12px 40px rgba(0,0,0,0.4)":"0 12px 36px rgba(37,211,102,0.2)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = D?"rgba(37,211,102,0.2)":"rgba(37,211,102,0.18)"; e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.boxShadow = D?"0 8px 32px rgba(0,0,0,0.35)":"0 8px 32px rgba(37,211,102,0.1)"; }}>
-              <div style={{ width:48, height:48, borderRadius:14, background: D?"rgba(37,211,102,0.12)":"rgba(37,211,102,0.1)", border:`1px solid ${D?"rgba(37,211,102,0.25)":"rgba(37,211,102,0.2)"}`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                <span style={{ color: "#25D366" }}><Icon.WhatsApp /></span>
-              </div>
-              <div>
-                <h3 style={{ fontWeight: 700, fontSize: "1rem", color: text1 }}>WhatsApp</h3>
-                <p style={{ color: text2, fontSize: "0.875rem", margin:0 }}>+94 71 110 6478</p>
-              </div>
-            </a>
-          </Reveal>
-
-          {/* Languages */}
-          <Reveal delay={0.2}>
-            <div style={{
-              background: D ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.55)",
-              backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-              border: `1px solid ${D ? "rgba(167,139,250,0.2)" : "rgba(139,92,246,0.18)"}`,
-              padding: 24, borderRadius: 20,
-              boxShadow: D ? "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07)" : "0 8px 32px rgba(139,92,246,0.08), inset 0 1px 0 rgba(255,255,255,0.95)",
-              display: "flex", alignItems: "center", gap: 20,
-              transition: "all .3s",
-            }} className="card-hover">
-              <div style={{ width:48, height:48, borderRadius:14, background: D?"rgba(167,139,250,0.12)":"rgba(139,92,246,0.08)", border:`1px solid ${D?"rgba(167,139,250,0.25)":"rgba(139,92,246,0.18)"}`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                <span style={{ color: D ? "#a78bfa" : "#7c3aed" }}><Icon.Languages /></span>
-              </div>
-              <div>
-                <h3 style={{ fontWeight: 700, fontSize: "1rem", color: text1 }}>Languages</h3>
-                <p style={{ color: text2, fontSize: "0.875rem", margin:0 }}>English, Tamil, Sinhala</p>
-              </div>
-            </div>
-          </Reveal>
-
-        </div>
-      </div>
-
       {/* ── EXPERIENCE ── */}
       <section id="experience" style={{ padding: "96px 16px", background: bg2, overflow: "hidden" }}>
         <div style={{ maxWidth: 1152, margin: "0 auto" }}>
@@ -1427,16 +1433,33 @@ export default function App() {
           </Reveal>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }} className="resp-1col">
             {[
-              { iconBg: D?"rgba(30,58,138,.4)":"#dbeafe", iconColor: D?"#60a5fa":"#2563eb", Icon_: Icon.Users,         label: "Member of Health Care Society" },
-              { iconBg: D?"rgba(127,29,29,.4)":"#fee2e2", iconColor: D?"#f87171":"#dc2626", Icon_: Icon.HeartHandshake, label: "Member of Christian Health Care Fellowship" },
-              { iconBg: D?"rgba(20,83,45,.4)":"#dcfce7",  iconColor: D?"#4ade80":"#16a34a", Icon_: Icon.Award,         label: "Member of Sri Lanka Nurses Association" },
-            ].map(({ iconBg, iconColor, Icon_, label }) => (
+              { iconBg:"rgba(59,130,246,0.15)", iconBorder:"rgba(96,165,250,0.3)", iconColor:"#60a5fa", glowColor:"rgba(59,130,246,0.15)", borderColor:"rgba(96,165,250,0.2)", Icon_: Icon.Users,         label: "Member of Health Care Society" },
+              { iconBg:"rgba(239,68,68,0.12)",  iconBorder:"rgba(248,113,113,0.3)", iconColor:"#f87171", glowColor:"rgba(239,68,68,0.12)",  borderColor:"rgba(248,113,113,0.2)", Icon_: Icon.HeartHandshake, label: "Member of Christian Health Care Fellowship" },
+              { iconBg:"rgba(74,222,128,0.12)",  iconBorder:"rgba(74,222,128,0.3)",  iconColor:"#4ade80", glowColor:"rgba(74,222,128,0.12)",  borderColor:"rgba(74,222,128,0.2)",  Icon_: Icon.Award,         label: "Member of Sri Lanka Nurses Association" },
+            ].map(({ iconBg, iconBorder, iconColor, glowColor, borderColor, Icon_, label }) => (
               <Reveal key={label}>
-                <div style={{ background: bgCard, padding: 32, borderRadius: 32, border: `1px solid ${border1}`, textAlign: "center", transition: "all .3s" }} className="card-hover">
-                  <div style={{ width: 56, height: 56, background: iconBg, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px", color: iconColor }}>
+                <div style={{
+                  background: D?"rgba(255,255,255,0.04)":"rgba(255,255,255,0.55)",
+                  backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)",
+                  border:`1px solid ${borderColor}`,
+                  borderRadius:28, padding:"36px 28px",
+                  boxShadow: D
+                    ? `0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 40px ${glowColor}`
+                    : `0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95), 0 0 40px ${glowColor}`,
+                  textAlign:"center", transition:"all .3s", position:"relative", overflow:"hidden",
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.transform="translateY(-6px)"; e.currentTarget.style.borderColor=iconColor; e.currentTarget.style.boxShadow=D?`0 20px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08), 0 0 60px ${glowColor}`:`0 20px 40px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,1), 0 0 60px ${glowColor}`; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.borderColor=borderColor; e.currentTarget.style.boxShadow=D?`0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 40px ${glowColor}`:`0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95), 0 0 40px ${glowColor}`; }}>
+
+                  {/* top glass sheen */}
+                  <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background: D?"rgba(255,255,255,0.08)":"rgba(255,255,255,1)", borderRadius:"28px 28px 0 0" }}/>
+                  {/* subtle inner glow at bottom */}
+                  <div style={{ position:"absolute", bottom:0, left:"20%", right:"20%", height:40, background:`radial-gradient(ellipse, ${glowColor} 0%, transparent 70%)`, filter:"blur(8px)", borderRadius:"0 0 28px 28px" }}/>
+
+                  <div style={{ width:60, height:60, background:iconBg, border:`1.5px solid ${iconBorder}`, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 20px", color:iconColor, backdropFilter:"blur(8px)", boxShadow:`0 4px 16px ${glowColor}` }}>
                     <Icon_ />
                   </div>
-                  <h3 style={{ fontSize: "1.125rem", fontWeight: 700, color: text1, lineHeight: 1.4 }}>{label}</h3>
+                  <h3 style={{ fontSize:"1rem", fontWeight:700, color:text1, lineHeight:1.5 }}>{label}</h3>
                 </div>
               </Reveal>
             ))}
